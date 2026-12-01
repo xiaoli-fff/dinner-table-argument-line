@@ -16,7 +16,7 @@ function buildLine(): string {
   return `${title}: ${setup}, ${payoff}.`;
 }
 
-function checkGate(line: string): void {
+function checkGate(line: string): string {
   const n = line.length;
   if (n < GATE.min || n > GATE.max) {
     throw new Error(`entry must be ${GATE.min}-${GATE.max} chars, got ${n}`);
@@ -24,11 +24,11 @@ function checkGate(line: string): void {
   if (!line.trim()) {
     throw new Error("entry must not be only whitespace");
   }
+  return line;
 }
 
 function main(): void {
-  const line = buildLine();
-  checkGate(line);
+  const line = checkGate(buildLine());
   const out = process.env.OUTPUT_PATH ?? "/output/entry.txt";
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, line + "\n", "utf8");
